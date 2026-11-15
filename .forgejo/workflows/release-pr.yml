@@ -10,7 +10,7 @@ on:
 jobs:
   release-pr:
     if: forgejo.event_name != 'pull_request'
-    runs-on: docker
+    runs-on: [docker, normal, general]
     container:
       image: rust:latest
 
