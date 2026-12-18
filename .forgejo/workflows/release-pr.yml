@@ -17,6 +17,7 @@ jobs:
     steps:
       - name: Install Node.js
         run: |
+          umask 0022
           apt-get update
           apt-get install -y --no-install-recommends nodejs
           rm -rf /var/lib/apt/lists/*
@@ -28,9 +29,9 @@ jobs:
           token: ${{ secrets.BREL_FORGEJO_TOKEN }}
 
       - name: Install brel
-        run: cargo install brel --version 0.13.0 --locked
+        run: umask 0022 && cargo install brel --version 0.13.0 --locked
 
       - name: Generate release PR
         env:
           BREL_FORGEJO_TOKEN: ${{ secrets.BREL_FORGEJO_TOKEN }}
-        run: brel release-pr
+        run: umask 0022 && brel release-pr
